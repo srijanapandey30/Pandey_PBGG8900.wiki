@@ -1,5 +1,5 @@
 ***Login to GACRC***
--      % ssh sp36431@teach.gacrc.uga.edu 
+-      ssh sp36431@teach.gacrc.uga.edu 
 
 
 -  sp36431@teach-sub1 ~$ pwd
