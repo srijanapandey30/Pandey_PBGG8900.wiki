@@ -16,7 +16,6 @@
 -   sp36431@teach-sub1 ~$ cd Exercise_1
 -   sp36431@teach-sub1 Exercise_1$ pwd
 -      /home/sp36431/Exercise_1
--   
 
 ***Transfer the two Fasta files from Local to this Directory***
 
@@ -28,8 +27,10 @@
 -        ls
 -             Fasta_1.txt.txt	Fasta_2.txt.txt	Text_1.txt
 -        scp ./Fasta_1.txt.txt sp36431@txfer.gacrc.uga.edu:/home/sp36431/Exercise_1
+-             Ask Password, and Duo Push
 -             Fasta_1.txt.txt 
 -        scp ./Fasta_2.txt.txt sp36431@txfer.gacrc.uga.edu:/home/sp36431/Exercise_1
+-             Ask Password, and Duo Push
 -             Fasta_2.txt.txt
 
 
