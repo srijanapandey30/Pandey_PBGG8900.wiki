@@ -33,6 +33,7 @@
 -             Ask Password, and Duo Push
 -             Fasta_2.txt.txt
 
+***Create a nano script to count the number of fasta sequences in the files: script.sh​***
 
 -   sp36431@teach-sub1 Exercise_1$ nano script.sh
 -       grep "seq" Fasta_1.txt.txt | wc -l
@@ -40,6 +41,9 @@
 
 -   sp36431@teach-sub1 Exercise_1$ ls
 -     Fasta_1.txt.txt  Fasta_2.txt.txt  script.sh
+
+***Run the script: bash script.sh***
+
 -  sp36431@teach-sub1 Exercise_1$ bash script.sh
 -     11
 -     4
