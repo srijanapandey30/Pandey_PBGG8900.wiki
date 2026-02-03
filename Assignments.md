@@ -1,3 +1,4 @@
 
 
-2. ### [Rough draft regarding SE of Piedmont Azalea](https://github.com/Yadav-Lab-UGA/Ornamental-Genomics-Lab/wiki/Rough-draft-regarding-SE-of-Piedmont-Azalea)
+2. ### [Exercise 1](https://github.com/srijanapandey30/Pandey_PBGG8900.wiki.git/Exercise-1)
+
