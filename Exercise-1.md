@@ -14,5 +14,5 @@
 -   sp36431@teach-sub1 Exercise_1$ ls
 -   Fasta_1.txt.txt  Fasta_2.txt.txt  script.sh
 -  sp36431@teach-sub1 Exercise_1$ bash script.sh
--   11
--   4
+-     11
+-      4
