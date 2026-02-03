@@ -34,7 +34,6 @@
 -             Fasta_2.txt.txt
 
 
-
 -   sp36431@teach-sub1 Exercise_1$ nano script.sh
 -       grep "seq" Fasta_1.txt.txt | wc -l
 -       grep "species" Fasta_2.txt.txt | wc -l
