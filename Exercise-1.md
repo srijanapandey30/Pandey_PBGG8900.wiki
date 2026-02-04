@@ -1,4 +1,4 @@
-***Questions***
+**Questions**
 
 -  Download the Fasta files using the link:​
 -     https://drive.google.com/file/d/1hdKcsY2FPshxs19mMpvNB6BSuM-LtNco/view?usp=sharing​
@@ -10,7 +10,7 @@
 -  Create a nano script to count the number of fasta sequences in the files: script.sh​
 -  Run the script: bash script.sh
 
-
+**Answers**
 
 ***Login to GACRC***
 -      ssh sp36431@teach.gacrc.uga.edu 
