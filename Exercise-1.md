@@ -1,3 +1,17 @@
+***Questions***
+
+-  Download the Fasta files using the link:​
+-     https://drive.google.com/file/d/1hdKcsY2FPshxs19mMpvNB6BSuM-LtNco/view?usp=sharing​
+-     https://drive.google.com/file/d/1aABeXUPSyqpw91kQuxXIsaFwD0-n9eOe/view?usp=sharing​
+-  Log on to the GACRC.​
+-  Create a directory in your folder named: Exercise_1​
+-  Change into this directory.​
+-  Transfer the two Fasta files from Local to this Directory.​
+-  Create a nano script to count the number of fasta sequences in the files: script.sh​
+-  Run the script: bash script.sh
+
+
+
 ***Login to GACRC***
 -      ssh sp36431@teach.gacrc.uga.edu 
 
