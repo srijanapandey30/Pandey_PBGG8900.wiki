@@ -18,9 +18,11 @@
 ssh sp36431@teach.gacrc.uga.edu 
 ```
 
--  sp36431@teach-sub1 ~$ pwd
--     /home/sp36431
--  cd /scratch/sp36431
+``` 
+pwd
+cd /scratch/sp36431
+``` 
+
 
 ***Create a directory in your folder named: Exercise_1***
 
