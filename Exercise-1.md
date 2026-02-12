@@ -17,52 +17,57 @@
 ```
 ssh sp36431@teach.gacrc.uga.edu 
 ```
-
+***Change into scratch directory***
 ``` 
-pwd
 cd /scratch/sp36431
 ``` 
 
+***Create a directory in your folder named: Exercise_1*** 
 
-***Create a directory in your folder named: Exercise_1***
-
--   sp36431@teach-sub1 ~$ mkdir Exercise_1
--   sp36431@teach-sub1 ~$ ls
--      Exercise_1
+```
+mkdir Exercise_1
+``` 
 
 ***Change into this directory and locating where you are using pwd command***
 
--   sp36431@teach-sub1 ~$ cd Exercise_1
--   sp36431@teach-sub1 Exercise_1$ pwd
--      /home/sp36431/Exercise_1
+```
+ cd Exercise_1
+ pwd
+```
+
 
 ***Transfer the two Fasta files from Local to this Directory***
 
 -   Open a new terminal 
--   I already have folder (with two fasta files and one Text_1.txt file) and  folder was named PBGG 8900 in the documents section 
+-   I already have folder named PBGG 8900 (with two dowmloaded fasta files)in the documents section  and  folder was   
 -   Code
--        cd Documents
--        cd PBGG\ 8900/
--        ls
--             Fasta_1.txt.txt	Fasta_2.txt.txt	Text_1.txt
--        scp ./Fasta_1.txt.txt sp36431@txfer.gacrc.uga.edu:/home/sp36431/Exercise_1
--             Ask Password, and Duo Push
--             Fasta_1.txt.txt 
--        scp ./Fasta_2.txt.txt sp36431@txfer.gacrc.uga.edu:/home/sp36431/Exercise_1
--             Ask Password, and Duo Push
--             Fasta_2.txt.txt
+```
+cd Documents
+cd PBGG\ 8900/
+ls
+scp Fasta_1.txt.txt sp36431@txfer.gacrc.uga.edu:/scratch/sp36431/Exercise_1
+scp Fasta_2.txt.txt sp36431@txfer.gacrc.uga.edu:/scratch/sp36431/Exercise_1
+```
 
 ***Create a nano script to count the number of fasta sequences in the files: script.sh​***
+```
+nano script.sh
+```
 
--   sp36431@teach-sub1 Exercise_1$ nano script.sh
--       grep "seq" Fasta_1.txt.txt | wc -l
--       grep "species" Fasta_2.txt.txt | wc -l
+-   Inside the nano script.sh, write the following code and save (using Ctrl + X)
+```
+grep "seq" Fasta_1.txt.txt | wc -l
+grep "species" Fasta_2.txt.txt | wc -l
+```
 
--   sp36431@teach-sub1 Exercise_1$ ls
--     Fasta_1.txt.txt  Fasta_2.txt.txt  script.sh
-
+- Now, in the terminal, list out the file
+```
+ls
+```
+ 
 ***Run the script: bash script.sh***
 
--  sp36431@teach-sub1 Exercise_1$ bash script.sh
--     11
--     4
+```
+bash script.sh
+```
+
