@@ -70,4 +70,11 @@ ls
 ```
 bash script.sh
 ```
+-   Results
+
+```
+11
+4
+```
+
 
