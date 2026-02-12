@@ -39,7 +39,7 @@ mkdir Exercise_1
 ***Transfer the two Fasta files from Local to this Directory***
 
 -   Open a new terminal 
--   I already have folder named PBGG 8900 (with two dowmloaded fasta files)in the documents section  and  folder was   
+-   I already have folder named PBGG 8900 (with two dowmloaded fasta files)in the documents section    
 -   Code
 ```
 cd Documents
