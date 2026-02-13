@@ -108,7 +108,6 @@ If we look at the first subject **lcl|MG_002**, this query matched NP_997830.1, 
 
  
 
-From the results between blast and diamond, the result file for the blast was of high size suggesting more data in it. The format where blast and diamond gives results is in the tabular form where the each column heads are similar providing information about the Subject, Query, % identity, E-value including others. 
 
 
 
