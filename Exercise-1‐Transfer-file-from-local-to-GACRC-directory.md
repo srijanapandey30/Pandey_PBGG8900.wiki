@@ -54,7 +54,7 @@ scp Fasta_2.txt.txt sp36431@txfer.gacrc.uga.edu:/scratch/sp36431/Exercise_1
 nano script.sh
 ```
 
--   Inside the nano script.sh, write the following code and save (using Ctrl + X)
+-   Inside the nano script.sh, I wrote the following code and save (using Ctrl + X)
 ```
 grep "seq" Fasta_1.txt.txt | wc -l
 grep "species" Fasta_2.txt.txt | wc -l
