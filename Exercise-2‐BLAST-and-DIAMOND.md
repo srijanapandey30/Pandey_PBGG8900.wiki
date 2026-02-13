@@ -37,9 +37,9 @@ nano zebrafishscript.sh
 -  To load the BLAST module
 -  To download the Zebrafish protein sequences
 -  To unzip Zebrafish protein sequences
--  To make a database for  blast
+-  To make a database for zebrafish.1.protein.faa
 -  To copy the mgProteome.fasta" peptide sequence
--  To run BLAST
+-  To run BLAST for comparing the  "mgProteome.fasta" peptide sequences to the given Zebrafish database
 
 ```
 module avail blast
@@ -58,10 +58,10 @@ blastp -query mgProteome.fasta -db zebraprotein_database -out zebrafishblast_res
 
 ```
 
-***Run BLAST for comparing the  "mgProteome.fasta" peptide sequences to the given Zebrafish database***
+***Run the above script in terminal***
 
 ```
-blast zebrafishscript.sh
+bash zebrafishscript.sh
 ```
 
 ***Use the following code***
