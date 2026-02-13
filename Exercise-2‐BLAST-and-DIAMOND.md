@@ -82,19 +82,67 @@ ls -l
 -  zebraprotein_database.ptf
 -  zebraprotein_database.pto
 
+***To look over the result file of BLAST***
 
-***Run the commands in DIAMOND***
+```
+less zebrafishblast_result.txt
+```
 
+***Create a text file using nano named:zebrafishscript.sh***
+
+```
+nano zebrafishdiamondscript.sh
+```
+
+***Inside the nano, write the following code***
+-   To search for available module of DIAMOND
+-   To load the DIAMOND module
 -   To make DIAMOND database 
 -   To run DIAMOND 
 
 ```
+module avail diamond
+
 module load  DIAMOND/2.1.15-GCC-13.3.0
 
 diamond makedb --in zebrafish.1.protein.faa -d zebrafishdiamond_database
 
 diamond blastp -q mgProteome.fasta -d zebrafishdiamond_database -o zebrafishdiamond_result.txt -f 6
 
+```
+
+***Run the above script in terminal***
+
+```
+bash zebrafishdiamondscript.sh
+
+```
+***Use the following code***
+
+```
+ls -l
+```
+-  mgProteome.fasta
+-  zebrafish.1.protein.faa
+-  zebrafishdiamond_database.dmnd
+-  zebrafishdiamond_result.txt
+-  zebrafishdiamondscript.sh (for DIAMOND)
+-  zebrafishscript.sh. (for BLAST)
+-  zebrafishblast_result.txt
+-  zebraprotein_database.pdb
+-  zebraprotein_database.phr
+-  zebraprotein_database.pin
+-  zebraprotein_database.pjs
+-  zebraprotein_database.pot
+-  zebraprotein_database.psq
+-  zebraprotein_database.ptf
+-  zebraprotein_database.pto 
+
+
+***To look over the result file of DIAMOND***
+
+```
+less zebrafishdiamond_result.txt
 ```
 
 
