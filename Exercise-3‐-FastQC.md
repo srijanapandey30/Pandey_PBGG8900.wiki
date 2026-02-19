@@ -46,34 +46,34 @@ nano fastqc2.script.sh
 module load SRA-Toolkit/3.2.0-gompi-2024a
 ```
 
-#Download the accession from NCBI using the prefetch command
+`Download the accession from NCBI using the prefetch command`
 
 ```
 prefetch SRR7774156
 
 ```
 
-#Split the output into two files
+`Split the output into two files`
 
 ```
 fasterq-dump --split-files SRR7774156.sra
 
 ```
 
-#Load FastQC module
+`Load FastQC module`
 
 ```
 module load FastQC/0.12.1-Java-11
 
 ```
 
-#Make directory results
+`Make directory named results`
 
 ```
 mkdir -p results
 ```
 
-#Run FastQC
+`Run FastQC`
 
 ```
 fastqc –o results SRR7774156_2.fastq
