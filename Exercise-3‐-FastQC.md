@@ -51,7 +51,7 @@ module load FastQC/0.12.1-Java-11
 
 ```
 
-*** Make directory results***
+***Make directory results***
 
 ```
 mkdir -p results
