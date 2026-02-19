@@ -63,3 +63,7 @@ mkdir -p results
 fastqc –o results SRR7774156_2.fastq
 
 ```
+[SRR7774156_2_fastqc.html](https://github.com/user-attachments/files/25404090/SRR7774156_2_fastqc.html)
+
+
+
