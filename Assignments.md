@@ -7,4 +7,3 @@
 3. ### [Exercise 3 :FastQC and MultiQC](https://github.com/srijanapandey30/Pandey_PBGG8900/wiki/Exercise-3‐FastQC-and-MultiQC)
 
 
-
