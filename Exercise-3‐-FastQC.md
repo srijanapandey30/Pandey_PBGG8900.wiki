@@ -95,6 +95,13 @@ scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Commandline_Lab1/SRR7774156/SRR
 ```
 module spider MultiQC
 module load MultiQC/1.28-foss-2024a
+multiqc . -o results SRR7774156_1.fastq
+ls -l
+pwd
+```
+```
+module spider MultiQC
+module load MultiQC/1.28-foss-2024a
 multiqc . -o results SRR7774156_2.fastq
 ls -l
 pwd
