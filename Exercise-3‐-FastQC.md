@@ -80,6 +80,13 @@ fastqc –o results SRR7774156_2.fastq
 
 ```
 
+***Open new terminal and fetch the SRR7774156_2_fastqc.html file to our local directory***
+
+```
+cd Desktop
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Commandline_Lab1/SRR7774156/SRR7774156_2_fastqc.html .
+```
+
 [SRR7774156_2_fastqc.html](https://github.com/user-attachments/files/25404090/SRR7774156_2_fastqc.html)
 
 
