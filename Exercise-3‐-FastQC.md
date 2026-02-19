@@ -40,7 +40,7 @@ nano fastqc2.script.sh
 
 ***Write the following codes in nano script***
 
-#Load SRA-Toolkit module, and use prefetch command
+`Load SRA-Toolkit module, and use prefetch command`
 
 ```
 module load SRA-Toolkit/3.2.0-gompi-2024a
