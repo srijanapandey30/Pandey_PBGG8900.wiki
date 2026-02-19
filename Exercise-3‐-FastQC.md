@@ -24,40 +24,54 @@ cd Commandline_Lab1
 ls -l
 ```
 
-***Load SRA-Toolkit module, and use prefetch command***
+***See which module is available for SRA-Toolkit and FastQC***
+
+```
+module avail SRA-Toolkit
+module avail FastQC
+```
+
+**Create a nano script and write the following code**
+
+```
+nano fastqc2.script.sh
+
+```
+
+#Load SRA-Toolkit module, and use prefetch command***
 
 ```
 module load SRA-Toolkit/3.2.0-gompi-2024a
 ```
 
-***Download the accession from NCBI using the prefetch command***
+#Download the accession from NCBI using the prefetch command***
 
 ```
 prefetch SRR7774156
 
 ```
 
-***Split the output into two files***
+#Split the output into two files***
 
 ```
 fasterq-dump --split-files SRR7774156.sra
 
 ```
 
-***Load FastQC module***
+#Load FastQC module***
 
 ```
 module load FastQC/0.12.1-Java-11
 
 ```
 
-***Make directory results***
+#Make directory results***
 
 ```
 mkdir -p results
 ```
 
-***Run FastQC***
+#Run FastQC***
 
 ```
 fastqc –o results SRR7774156_2.fastq
