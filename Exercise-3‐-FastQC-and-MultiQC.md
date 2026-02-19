@@ -80,6 +80,10 @@ fastqc –o results SRR7774156_2.fastq
 
 ```
 
+***Run the bash***
+
+bash fastqc2.script.sh
+
 ***Open new terminal and fetch the SRR7774156_2_fastqc.html file to our local directory***
 
 ```
