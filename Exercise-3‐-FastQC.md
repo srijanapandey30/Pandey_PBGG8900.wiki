@@ -100,7 +100,7 @@ ls -l
 pwd
 ```
 
-***Open new terminal and fetch the SRR7774156_2_fastqc.html file to our local directory***
+***Open new terminal and fetch the multiqc_report.html file to our local directory***
 
 ```
 cd Desktop
