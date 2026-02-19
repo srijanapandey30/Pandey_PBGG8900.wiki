@@ -1,1 +1,65 @@
-1
+**FastQC**
+
+***Login to GACRC teaching cluster***
+
+```
+ssh sp36431@teach.gacrc.uga.edu
+```
+
+***Go to scratch directory***
+
+```
+cd /scratch/sp36431
+```
+
+***Change to your directory***
+
+```
+cd Commandline_Lab1
+```
+
+***List the files***
+
+```
+ls -l
+```
+
+***Load SRA-Toolkit module, and use prefetch command***
+
+```
+module load SRA-Toolkit/3.2.0-gompi-2024a
+```
+
+***Download the accession from NCBI using the prefetch command***
+
+```
+prefetch SRR7774156
+
+```
+
+***Split the output into two files***
+
+```
+fasterq-dump --split-files SRR7774156.sra
+
+```
+
+***Load FastQC module***
+
+```
+module load FastQC/0.12.1-Java-11
+
+```
+
+*** Make directory results***
+
+```
+mkdir -p results
+```
+
+***Run FastQC***
+
+```
+fastqc –o results SRR7774156_2.fastq
+
+```
