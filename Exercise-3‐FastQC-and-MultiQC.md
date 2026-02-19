@@ -1,4 +1,3 @@
-**FastQC**
 
 ***Login to GACRC teaching cluster***
 
