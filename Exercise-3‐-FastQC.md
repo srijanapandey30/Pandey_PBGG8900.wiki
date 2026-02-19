@@ -90,4 +90,26 @@ scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Commandline_Lab1/SRR7774156/SRR
 [SRR7774156_2_fastqc.html](https://github.com/user-attachments/files/25404090/SRR7774156_2_fastqc.html)
 
 
+***TO run MULTIQC***
+
+```
+module spider MultiQC
+module load MultiQC/1.28-foss-2024a
+multiqc . -o results SRR7774156_2.fastq
+ls -l
+pwd
+```
+
+***Open new terminal and fetch the SRR7774156_2_fastqc.html file to our local directory***
+
+```
+cd Desktop
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Commandline_Lab1/SRR7774156/multiqc_report.html .
+
+```
+
+
+[multiqc_report.html](https://github.com/user-attachments/files/25404538/multiqc_report.html)
+
+
 
