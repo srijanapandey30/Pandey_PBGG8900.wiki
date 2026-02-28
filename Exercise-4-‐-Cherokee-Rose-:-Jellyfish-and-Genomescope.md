@@ -73,10 +73,10 @@ nano cherokeerosescript.sh
 #SBATCH --output=jellyfishrose_%j.out
 #SBATCH --error=jellyfishrose_%j.err
 
-# Load the Jellyfish module
+#Load the Jellyfish module
 ml Jellyfish/2.3.1-GCC-13.3.0
 
-# Run the commands
+#Run the jellyfish command
 jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads2.jf
 jellyfish histo reads2.jf > reads2.histo
 
@@ -108,6 +108,10 @@ ls -l
 http://genomescope.org/
 
 ```
+
+[Cherokee Rose GenomeScope.pdf](https://github.com/user-attachments/files/25618311/Cherokee.Rose.GenomeScope.pdf)
+
+
 
 
 
