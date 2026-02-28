@@ -62,6 +62,9 @@ nano cherokeerosescript.sh
 ***Inside the script, write the following code***
 
 ```
+
+#Submitting the batch job
+
 #!/bin/bash
 #SBATCH --job-name=jellyfish_SRR
 #SBATCH --partition=batch
@@ -73,7 +76,7 @@ nano cherokeerosescript.sh
 #SBATCH --output=jellyfishrose_%j.out
 #SBATCH --error=jellyfishrose_%j.err
 
-#Load the Jellyfish module
+#See available Load the Jellyfish module 
 ml Jellyfish/2.3.1-GCC-13.3.0
 
 #Run the jellyfish command
