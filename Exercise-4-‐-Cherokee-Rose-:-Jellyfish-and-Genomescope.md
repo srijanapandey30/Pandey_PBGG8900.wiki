@@ -108,8 +108,8 @@ ls -l
 http://genomescope.org/
 
 ```
+[Cherokee Rose GenomeScope.pdf](https://github.com/user-attachments/files/25618328/Cherokee.Rose.GenomeScope.pdf)
 
-[Cherokee Rose GenomeScope.pdf](https://github.com/user-attachments/files/25618311/Cherokee.Rose.GenomeScope.pdf)
 
 
 
