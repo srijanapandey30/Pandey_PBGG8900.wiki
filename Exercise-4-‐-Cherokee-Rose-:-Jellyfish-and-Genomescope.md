@@ -39,6 +39,19 @@ cp -r /work/pbgg8900/instructor_data/Genome_Assembly_Data/Illumina_Data .
 ls -l
 
 ```
+-   Illumina_Data
+
+***Change into Illumina_Data, and list out the files into it***
+
+```
+cd Illumina_Data
+ls -l
+```
+
+-   SRR29286067.sra
+-   SRR29286067_1.fastq
+
+
 ***Create a nano script named: cherokeerosescript.sh***
 
 ```
@@ -68,5 +81,35 @@ jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads2.jf
 jellyfish histo reads2.jf > reads2.histo
 
 ```
+
+***Run the nano script in the terminal***
+
+```
+bash cherokeerosescript.sh
+
+```
+
+***Now, look into the Illumina_Data directory***
+
+```
+ls -l
+```
+
+-   SRR29286067.sra
+-   SRR29286067_1.fastq
+-   cherokeerosescript.sh
+-   reads2.histo
+-   reads2.jf
+
+
+***Load the reads2.histo file into the genomescope***
+
+```
+http://genomescope.org/
+
+```
+
+
+
 
 
