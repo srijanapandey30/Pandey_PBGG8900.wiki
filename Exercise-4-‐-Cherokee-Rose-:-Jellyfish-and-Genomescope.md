@@ -13,4 +13,60 @@ ssh sp36431@teach.gacrc.uga.edu
 cd /scratch/sp36431
 ```
 
-***Create a directory named : cherokeerose***
+***Create a directory named: cherokeerose***
+
+```
+mkdir cherokeerose
+
+```
+
+***Change into this directory***
+
+```
+cd cherokeerose
+
+```
+
+***Copy the files (sra and fastq) of Illumina data into the above directory***
+
+```
+cp -r /work/pbgg8900/instructor_data/Genome_Assembly_Data/Illumina_Data .
+
+```
+***Check whether the files are successfully copied or not***
+
+```
+ls -l
+
+```
+***Create a nano script named: cherokeerosescript.sh***
+
+```
+nano cherokeerosescript.sh
+
+````
+
+***Inside the script, write the following code***
+
+```
+#!/bin/bash
+#SBATCH --job-name=jellyfish_SRR
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sp36431@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=jellyfishrose_%j.out
+#SBATCH --error=jellyfishrose_%j.err
+
+# Load the Jellyfish module
+ml Jellyfish/2.3.1-GCC-13.3.0
+
+# Run the commands
+jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads2.jf
+jellyfish histo reads2.jf > reads2.histo
+
+```
+
+
