@@ -105,6 +105,13 @@ ls -l
 -   reads2.jf
 
 
+***Submit the batch job***
+
+```
+sbatch cherokeerosescript.sh
+
+```
+
 ***Load the reads2.histo file into the genomescope***
 
 ```
