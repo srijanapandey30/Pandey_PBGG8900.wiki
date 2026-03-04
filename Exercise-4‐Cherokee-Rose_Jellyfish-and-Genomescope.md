@@ -62,9 +62,6 @@ nano cherokeerosescript.sh
 ***Inside the script, write the following code***
 
 ```
-
-#Submitting the batch job
-
 #!/bin/bash
 #SBATCH --job-name=jellyfish_SRR
 #SBATCH --partition=batch
