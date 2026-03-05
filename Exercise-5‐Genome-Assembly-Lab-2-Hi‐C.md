@@ -83,7 +83,7 @@ ls -l
 
 ```
 cd ..
-cd Pacbio_Hifi_Data
+cd Hi-C_Data
 cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Hi-C_Data/subset*.fastq .
 ls-l
 
