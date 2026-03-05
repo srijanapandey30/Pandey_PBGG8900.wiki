@@ -108,6 +108,9 @@ pwd
 -   reads2.jf
 
 
+-   /scratch/sp36431/cherokeerose/Illumina_Data
+
+
 ***Now, open a new terminal, go into your PBGG 8900 folder, and transfer reads2.histo file into your folder***
 
 
