@@ -108,7 +108,7 @@ pwd
 -   reads2.jf
 
 
-***Now, open the new terminal, go into your folder named PBGG 8900 and transfer this reads2.histo file into your folder
+***Now, open a new terminal, go into your PBGG 8900 folder, and transfer reads2.histo file into your folder***
 
 
 ```
@@ -122,7 +122,6 @@ pwd
 http://genomescope.org/
 
 ```
-
 
 [Srijana_Cherokee_Rose_GenomeScope.pdf](https://github.com/user-attachments/files/25769854/Srijana_Cherokee_Rose_GenomeScope.pdf)
 
