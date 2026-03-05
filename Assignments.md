@@ -8,7 +8,7 @@
 
 4. ### [Exercise 4 :Cherokee Rose (Jellyfish and Genomescope)](https://github.com/srijanapandey30/Pandey_PBGG8900/wiki/Exercise-4‐Cherokee-Rose_Jellyfish-and-Genomescope)
 
-5. ### [Exercise 5: Genome Assembly Lab 2 Hi‐C](https://github.com/srijanapandey30/Pandey_PBGG8900/wiki/Exercise-5-Genome-Assembly-Lab-2-Hi‐C)
+5. ### [Exercise 5: Genome Assembly Lab 2 Hi‐C](https://github.com/srijanapandey30/Pandey_PBGG8900/wiki/Exercise-5‐Genome-Assembly-Lab-2-Hi‐C)
 
 
 
