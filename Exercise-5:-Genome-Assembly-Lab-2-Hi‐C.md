@@ -1,1 +1,287 @@
-1
+**Classwork**
+
+
+***Login to GACRC teaching cluster***
+
+```
+ssh sp36431@teach.gacrc.uga.edu
+```
+
+***Go to scratch directory***
+
+```
+cd /scratch/sp36431
+```
+
+***Make a directory named: Rose_genome_assembly***
+
+```
+mkdir Rose_genome_assembly
+```
+
+***Change into this directory***
+
+```
+cd Rose_genome_assembly
+
+```
+
+***Make a three different directory inside Rose_genome_assembly: Analysis, Raw_Data, Results***
+
+```
+mkdir Analysis
+mkdir Raw_Data
+mkdir Results
+
+```
+***Change into Analysis directory***
+
+```
+cd Analysis
+```
+
+***Make a directory inside Analysis named: 01_Hifiasm***
+
+```
+mkdir 01_Hifiasm
+```
+
+***Go back into your Results directory inside Rose_genome_assembly,and make a directory inside Results named: 01_Hifiasm_Results***
+
+```
+cd ..
+cd Results/
+mkdir 01_Hifiasm_Results
+ls -l
+```
+
+***Go back into your Raw_Data directory inside Rose_genome_assembly,and make a directory inside Raw_Data named: Hi-C Data and Pacbio_Hifi_Data*** 
+
+```
+cd ..
+cd Raw_Data/
+mkdir Hi-C_Data
+mkdir Pacbio_Hifi_Data
+ls -l
+```
+***Change into Pacbio_Hifi_Data directory***
+
+```
+cd Pacbio_Hifi_Data
+```
+
+***Copy the subset dataset into Pacbio_Hifi_Data***
+
+```
+cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Pacbio_Data/subset_SRR29286022.fastq .
+ls -l
+```
+
+-   subset_SRR29286022.fastq
+
+***Go to Hi-C data and copy the subset dataset into Hi-C_Data***
+
+```
+cd ..
+cd Pacbio_Hifi_Data
+cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Hi-C_Data/subset*.fastq .
+ls-l
+
+```
+-   subset_SRR29288224_1.fastq
+-   subset_SRR29288224_2.fastq
+
+***Go to Analysis directory inside Rose_genome_assembly and change into 01_Hifiasm directory of analysis directory***
+
+```
+cd ..
+cd Analysis
+cd 01_Hifiasm
+
+```
+***Soft link the dataset into your working directory***
+
+```
+ln -s /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq .
+ls -l
+```
+-   subset_SRR29286022.fastq -> /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq
+
+***Create a nano script named: Cherokeerose_without_Hi-C.script.sh***
+
+
+```
+nano Cherokeerose_without_Hi-C.script.sh
+```
+
+***Write code for running batch job and run hifiasm without Hi-C data***
+
+```
+#!/bin/bash
+#SBATCH --job-name=Hifiasm_output_Hi-C
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sp36431@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=Hifiasm_output_Hi-C_%j.out
+#SBATCH --error=Hifiasm_output_Hi-C_%j.err
+
+
+#Load Hifiasm module and run the command
+ml hifiasm/0.25.0
+hifiasm -o Hifiasm_output --hg-size 50m subset_SRR29286022.fastq
+
+```
+
+***Submit the batch job***
+
+```
+sbatch Cherokeerose_without_Hi-C.script.sh
+
+```
+-   It took around 8-10 mins to run this batch job
+
+***List out the files in 01_Hifiasm of Analysis directory***
+
+```
+ls -l
+```
+-   cherokeerose_without_Hi-C.script.sh
+-   Hifiasm_output.bp.hap1.p_ctg.gfa
+-   Hifiasm_output.bp.hap1.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.hap1.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.hap2.p_ctg.gfa
+-   Hifiasm_output.bp.hap2.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.hap2.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.p_ctg.gfa
+-   Hifiasm_output.bp.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.p_utg.gfa
+-   Hifiasm_output.bp.p_utg.lowQ.bed
+-   Hifiasm_output.bp.p_utg.noseq.gfa
+-   Hifiasm_output.bp.r_utg.gfa
+-   Hifiasm_output.bp.r_utg.lowQ.bed
+-   Hifiasm_output.bp.r_utg.noseq.gfa
+-   Hifiasm_output.ec.bin
+-   Hifiasm_output.ovlp.reverse.bin
+-   Hifiasm_output.ovlp.source.bin
+-   Hifiasm_output_Hi-C_10840.err
+-   Hifiasm_output_Hi-C_10840.out
+-   subset_SRR29286022.fastq -> /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq
+
+
+
+***Convert the .gfa file to a FASTA file***
+
+```
+awk '/^S/{print ">"$2;print $3}' Hifiasm_output.bp.p_ctg.gfa > Hifiasm_output.bp.p_ctg.fasta
+
+ls -l
+
+```
+-   Cherokeerose_without_Hi-C.script.sh
+-   Hifiasm_output.bp.hap1.p_ctg.gfa
+-   Hifiasm_output.bp.hap1.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.hap1.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.hap2.p_ctg.gfa
+-   Hifiasm_output.bp.hap2.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.hap2.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.p_ctg.fasta
+-   Hifiasm_output.bp.p_ctg.gfa
+-   Hifiasm_output.bp.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.p_ctg.stats.txt
+-   Hifiasm_output.bp.p_utg.gfa
+-   Hifiasm_output.bp.p_utg.lowQ.bed
+-   Hifiasm_output.bp.p_utg.noseq.gfa
+-   Hifiasm_output.bp.r_utg.gfa
+-   Hifiasm_output.bp.r_utg.lowQ.bed
+-   Hifiasm_output.bp.r_utg.noseq.gfa
+-   Hifiasm_output.ec.bin
+-   Hifiasm_output.ovlp.reverse.bin
+-   Hifiasm_output.ovlp.source.bin
+-   Hifiasm_output_Hi-C_10840.err
+-   Hifiasm_output_Hi-C_10840.out
+-   subset_SRR29286022.fastq -> /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq
+
+
+***Create a BBmap nano script named: BBmap.script.sh***
+
+```
+#!/bin/bash
+#SBATCH --job-name=BBmap
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sp36431@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=BBmap_%j.out
+#SBATCH --error=BBmap_%j.err
+
+
+
+#Load BBMap and Access the assembly statistics
+
+ml BBMap/39.19-GCC-13.3.0
+stats.sh Hifiasm_output.bp.p_ctg.fasta > Hifiasm_output.bp.p_ctg.stats.txt
+
+```
+
+***Submit the batch job***
+
+```
+sbatch BBmap.script.sh
+
+```
+
+***List out the files in 01_Hifiasm of Analysis directory***
+
+```
+ls -l
+```
+-   BBmap.script.sh 
+-   BBmap_10874.err
+-   BBmap_10874.out
+-   Cherokeerose_without_Hi-C.script.sh
+-   Hifiasm_output.bp.hap1.p_ctg.gfa
+-   Hifiasm_output.bp.hap1.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.hap1.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.hap2.p_ctg.gfa
+-   Hifiasm_output.bp.hap2.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.hap2.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.p_ctg.fasta
+-   Hifiasm_output.bp.p_ctg.gfa
+-   Hifiasm_output.bp.p_ctg.lowQ.bed
+-   Hifiasm_output.bp.p_ctg.noseq.gfa
+-   Hifiasm_output.bp.p_ctg.stats.txt
+-   Hifiasm_output.bp.p_utg.gfa
+-   Hifiasm_output.bp.p_utg.lowQ.bed
+-   Hifiasm_output.bp.p_utg.noseq.gfa
+-   Hifiasm_output.bp.r_utg.gfa
+-   Hifiasm_output.bp.r_utg.lowQ.bed
+-   Hifiasm_output.bp.r_utg.noseq.gfa
+-   Hifiasm_output.ec.bin
+-   Hifiasm_output.ovlp.reverse.bin
+-   Hifiasm_output.ovlp.source.bin
+-   Hifiasm_output_Hi-C_10840.err
+-   Hifiasm_output_Hi-C_10840.out
+-   subset_SRR29286022.fastq 
+
+***Look into this file: Hifiasm_output.bp.p_ctg.stats.txt***
+
+```
+less Hifiasm_output.bp.p_ctg.stats.txt
+```
+
+<img width="712" height="494" alt="Screenshot 2026-03-05 at 10 10 50 AM" src="https://github.com/user-attachments/assets/f89b528b-eb63-4d4a-b331-b2d051ebd0de" />
+
+
+
+
+
+
+
+
