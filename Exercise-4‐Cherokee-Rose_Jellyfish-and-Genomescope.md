@@ -50,12 +50,13 @@ ls -l
 
 -   SRR29286067.sra
 -   SRR29286067_1.fastq
+-   SRR29286067_2.fastq
 
 
-***Create a nano script named: cherokeerosescript.sh***
+***Create a nano script named: cherokeerose_illumina.script.sh***
 
 ```
-nano cherokeerosescript.sh
+nano cherokeerose_illumina.script.sh
 
 ````
 
@@ -77,46 +78,53 @@ nano cherokeerosescript.sh
 ml Jellyfish/2.3.1-GCC-13.3.0
 
 #Run the jellyfish command
-jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads2.jf
+jellyfish count -C -m 21 -s 1000000000 *.fastq -o reads2.jf
 jellyfish histo reads2.jf > reads2.histo
 
 ```
 
-***Run the nano script in the terminal***
+***Submit the batch job in the terminal***
 
 ```
-bash cherokeerosescript.sh
+sbatch cherokeerose_illumina.script.sh
 
 ```
+-   It took around 4 hrs to run this batch job
 
-***Now, look into the Illumina_Data directory***
+***Now, look into the Illumina_Data directory, and see the path of histo file***
 
 ```
 ls -l
+pwd
 ```
 
 -   SRR29286067.sra
 -   SRR29286067_1.fastq
--   cherokeerosescript.sh
+-   SRR29286067_2.fastq
+-   cherokeerose_illumina.script.sh
+-   jellyfishrose_10984.err
+-   jellyfishrose_10984.out
 -   reads2.histo
 -   reads2.jf
 
 
-***Submit the batch job***
+***Now, open the new terminal, go into your folder named PBGG 8900 and transfer this reads2.histo file into your folder
+
 
 ```
-sbatch cherokeerosescript.sh
+ cd Desktop/PBGG\ 8900/
+ scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/cherokeerose/Illumina_Data/reads2.histo .
 
 ```
-
 ***Load the reads2.histo file into the genomescope***
 
 ```
 http://genomescope.org/
 
 ```
-[Cherokee Rose GenomeScope.pdf](https://github.com/user-attachments/files/25618328/Cherokee.Rose.GenomeScope.pdf)
 
+
+[Srijana_Cherokee_Rose_GenomeScope.pdf](https://github.com/user-attachments/files/25769854/Srijana_Cherokee_Rose_GenomeScope.pdf)
 
 
 
