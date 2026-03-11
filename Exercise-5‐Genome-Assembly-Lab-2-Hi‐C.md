@@ -526,3 +526,7 @@ less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
 
 <img width="1159" height="588" alt="Screenshot 2026-03-11 at 3 06 11 PM" src="https://github.com/user-attachments/assets/dd18c337-44ab-45c3-adf2-832f5d04a722" />
 
+
+***Comparison the results of only PacBio Data vs including Hi-C data along with PacBio Data***
+
+
