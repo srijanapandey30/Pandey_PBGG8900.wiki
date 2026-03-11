@@ -504,6 +504,7 @@ ls -l
 -   Hifiasm_output_with_Hi-C.hic.p_ctg.gfa
 -   Hifiasm_output_with_Hi-C.hic.p_ctg.lowQ.bed
 -   Hifiasm_output_with_Hi-C.hic.p_ctg.noseq.gfa
+-   Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
 -   Hifiasm_output_with_Hi-C.hic.p_utg.gfa
 -   Hifiasm_output_with_Hi-C.hic.p_utg.lowQ.bed
 -   Hifiasm_output_with_Hi-C.hic.p_utg.noseq.gfa
