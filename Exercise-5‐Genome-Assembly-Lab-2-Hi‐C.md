@@ -522,6 +522,7 @@ ls -l
 ```
 less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
 ```
-<img width="2560" height="1440" alt="Screenshot 2026-03-11 at 3 03 03 PM (2)" src="https://github.com/user-attachments/assets/7ee6c2da-9408-47bd-8272-45afec9d0c29" />
 
+
+<img width="1440" height="900" alt="Screenshot 2026-03-11 at 3 05 01 PM" src="https://github.com/user-attachments/assets/8b024345-dd79-4156-abe0-94184ac2e66d" />
 
