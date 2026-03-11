@@ -531,9 +531,9 @@ less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
 
 | Parameters                 | only PacBio data             | PacBio + Hi-C                 |
 |----------------------------|------------------------------|-------------------------------|
-| Glutamine (filter-sterilized) | 25 mL                        | 12.5 mL                        |
-| IBA (0.1 mg/L)             | 100 µL (stock = 1 mg/mL)     | 50 µL (stock = 1 mg/mL)       |
-| BAP (1.0 mg/L)             | 1 mL (stock = 1 mg/mL)       | 500 µL (stock = 1 mg/mL)      |
+| Main genome scaffold total | 36                           | 19                            |
+| Main genome scaffold N50  | 49.088 Kbp                   | 63.808 Kbp                    |
+| % main genome in Scaffolds >50 KB     | 49.78%       | 61.73% |
 | Gelzan Agar                | 3.5 g                        | 1.75 g                         |
 
 
