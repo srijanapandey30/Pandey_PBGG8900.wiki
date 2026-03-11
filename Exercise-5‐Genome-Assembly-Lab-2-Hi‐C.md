@@ -518,7 +518,7 @@ ls -l
 -   subset_SRR29288224_1.fastq -> /scratch/sp36431/Rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_1.fastq
 -   subset_SRR29288224_2.fastq -> /scratch/sp36431/Rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_2.fastq
 
-***Look into this file: Hifiasm_output.bp.p_ctg.stats.txt***
+***Look into this file: Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt***
 
 ```
 less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
