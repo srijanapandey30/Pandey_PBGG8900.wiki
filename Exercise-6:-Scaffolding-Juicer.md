@@ -9,7 +9,6 @@ ssh sp36431@teach.gacrc.uga.edu
 ```
 cd /scratch/sp36431
 ```
-```
 
 ***Change into this directory named: Rose_genome_assembly ***
 
@@ -264,6 +263,10 @@ ls -l
 cd aligned
 ls -l
 ```
+-   
+-   
+-   
+-   
 -   
 -   
 -   
