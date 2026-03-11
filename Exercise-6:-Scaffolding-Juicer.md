@@ -1,1 +1,271 @@
-1
+***Login to GACRC teaching cluster***
+
+```
+ssh sp36431@teach.gacrc.uga.edu
+```
+
+***Go to scratch directory***
+
+```
+cd /scratch/sp36431
+```
+```
+
+***Change into this directory named: Rose_genome_assembly ***
+
+```
+cd Rose_genome_assembly
+ls -l
+```
+
+***Change into Analysis directory***
+
+```
+cd Analysis
+```
+
+***Make a directory inside Analysis named: 03_Juicer***
+
+```
+mkdir 03_Juicer
+ls -l
+```
+
+***Change into 03_Juicer directory***
+
+```
+cd 03_Juicer
+```
+***Make a directory inside 03_Juicer named: Primary***
+
+```
+mkdir Primary
+``` 
+
+***Change into Primary directory***
+```
+cd Primary
+```
+***Make three folder inside Primary directory named:fastq, references, restriction_sites***
+
+```
+mkdir fastq
+mkdir restriction_sites
+mkdir references
+ls -l
+```
+-    fastq
+-    references
+-    restriction_sites
+
+***Go to results folder on the Rose_genome_assembly directory***
+
+```
+cd ..
+cd ..
+cd ..
+cd Results/
+ls -l
+```
+-    01_Hifiasm_Results
+-    02_Hifiasm_Results
+
+
+***Change into 01_Hifiasm_Results directory****
+
+```
+cd 01_Hifiasm_Results
+ls -l
+pwd
+```
+-    Hifiasm_output.bp.p_ctg.fasta
+-    Hifiasm_output.bp.p_ctg.stats.txt
+-    /scratch/sp36431/Rose_genome_assembly/Results/01_Hifiasm_Results
+
+***Now, go to references folder under Primary directory***
+
+```
+cd ..
+cd ..
+cd Analysis
+ls -l
+cd 03_Juicer
+ls -l
+cd Primary
+ls -l
+cd references
+
+```
+***Copy the fasta file from 01_Hifiasm_Results in this references directory***
+
+```
+cp /scratch/sp36431/Rose_genome_assembly/Results/01_Hifiasm_Results/Hifiasm_output.bp.p_ctg.fasta .
+
+ls -l
+```
+
+-    Hifiasm_output.bp.p_ctg.fasta
+
+***Look into bwa module, and load the module and indexing***
+
+```
+module spider bwa
+ml BWA/0.7.18-GCCcore-13.3.0
+bwa index Hifiasm_output.bp.p_ctg.fasta
+```
+
+***Go to restriction_sites folder under Primary directory***
+
+```
+cd ..
+ls -l
+cd restriction_sites/
+ls -l
+```
+
+**Run the following command individually***
+
+```
+which python (Note: this shows if Python is already loaded or not)
+
+ml Python/3.12.3-GCCcore-13.3.0
+
+python /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/misc/generate_site_positions.py DpnII Hifiasm_output.bp.p_ctg ../references/Hifiasm_output.bp.p_ctg.fasta
+
+ls -l
+
+
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output.bp.p_ctg_DpnII.txt > Hifiasm_output.bp.p_ctg_DpnII.chrom.sizes
+cd ..
+
+
+```
+-   Hifiasm_output.bp.p_ctg_DpnII.txt
+-   Hifiasm_output.bp.p_ctg_DpnII.chrom.sizes
+
+
+***Go to fastq folder of Primary, and here, copy fastq Hi-C files***
+
+```
+cd fastq
+cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Hi-C_Data/subset*.fastq .
+ls -l
+cd ..
+```
+-   subset_SRR29288224_1.fastq
+-   subset_SRR29288224_2.fastq
+
+***Go to primary directory create a nano script***
+
+```
+nano juicer.sh
+
+```
+***Write the following command inside this script***
+
+```
+#!/bin/bash
+#SBATCH --job-name=Juicer_output
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sp36431@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=Juicer_output_%j.out
+#SBATCH --error=Juicer_output_%j.err
+
+
+#load the juicer module and run the command
+
+ml Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9
+
+juicer.sh \
+        -g Hifiasm_output.bp.p_ctg \
+        -D /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/ \
+        -z ./references/Hifiasm_output.bp.p_ctg.fasta \
+        -p ./restriction_sites/Hifiasm_output.bp.p_ctg_DpnII.chrom.sizes \
+        -y ./restriction_sites/Hifiasm_output.bp.p_ctg_DpnII.txt
+
+
+```
+
+***Submit the batch job***
+
+```
+sbatch juicer.sh
+```
+
+***Look into Primary directory***
+
+```
+ls -l
+```
+
+-   Juicer_output_11659.err
+-   Juicer_output_11659.out
+-   fastq
+-   juicer.sh
+-   references
+-   restriction_sites
+
+
+***Open .out file***
+
+```
+less  Juicer_output_11659.out
+```
+
+-   It said couldnot find fastq file
+
+***Rename the two fastq Hi-C files of the fastq folder of Primary directory***
+
+```
+cd fastq/
+ls -l
+mv subset_SRR29288224_1.fastq subset_SRR29288224_R1.fastq
+mv subset_SRR29288224_2.fastq subset_SRR29288224_R2.fastq
+ls -l
+cd ..
+ls -l
+rm Juicer_output_11659.err
+rm Juicer_output_11659.out
+ls -l
+```
+-   fastq
+-   juicer.sh
+-   references
+-   restriction_sites
+
+***Again submit the batch job (you need to be in Primary directory)***
+
+```
+sbatch juicer.sh
+```
+
+***Now, again look into Primary directory***
+
+```
+ls -l
+```
+
+-   Juicer_output_11659.err
+-   Juicer_output_11659.out
+-   aligned
+-   fastq
+-   juicer.sh
+-   references
+-   restriction_sites
+-   splits
+ 
+***Change into aligned directory***
+
+```
+cd aligned
+ls -l
+```
+-   
+-   
+-   
+-   
+-   
