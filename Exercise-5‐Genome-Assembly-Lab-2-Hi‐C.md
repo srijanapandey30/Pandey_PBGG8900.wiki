@@ -529,7 +529,7 @@ less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
 
 ***Comparison the results of only PacBio Data vs including Hi-C data along with PacBio Data***
 
-| Parameters                 | only PacBio data             | PacBio + Hi-C                 |
+| Parameters                 |  PacBio data   only          | PacBio + Hi-C                 |
 |----------------------------|------------------------------|-------------------------------|
 | Main genome scaffold total | 36                           | 19                            |
 | Main genome scaffold N50  | 49.088 Kbp                   | 63.808 Kbp                    |
@@ -537,7 +537,7 @@ less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
 | Main genome scaffold sequence total | 1.935 Mb                           | 1.192 Mb                            |
 
 
-In the classwork, we use only PacBio fastq file for Hifiasm assembly. Here, when we look into the Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt file:
+In the classwork, we use only PacBio fastq file for Hifiasm assembly. Here, when we look into the **`Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt file`**:
 
 -    The results showed that **`36 separate sequences with an N50 of 49.088 Kbp from the PacBio data, and  19 scaffolds with an N50 of 63.808 Kbp from the PacBio with Hi-C data`**
 -    This means with Hi-C files, 36 fragmented generated sequences (contigs) of PacBio data (having unknown orientation of contigs on a chromosome) is converted into the 19 longer chain of sequences, by increasing the N50 from **`49.088 Kbp to 63.808 Kbp`**, providing approx. 30% more continuous sequences (less fragmented Hifiasm assembly)compared to PacBio data only
