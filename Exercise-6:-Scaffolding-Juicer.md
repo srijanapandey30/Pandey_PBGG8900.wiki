@@ -10,7 +10,7 @@ ssh sp36431@teach.gacrc.uga.edu
 cd /scratch/sp36431
 ```
 
-***Change into this directory named: Rose_genome_assembly ***
+***Change into directory named: Rose_genome_assembly***
 
 ```
 cd Rose_genome_assembly
