@@ -262,13 +262,46 @@ ls -l
 ```
 cd aligned
 ls -l
+pwd
 ```
--   
--   
--   
--   
--   
--   
--   
--   
--   
+-   abnormal.sam
+-   collisions.txt
+-   collisions_nodups.txt
+-   dups.txt
+-   header
+-   inter.hic
+-   inter.txt
+-   inter_30.hic
+-   inter_30.txt
+-   inter_30_contact_domains
+-   inter_30_hists.m
+-   inter_30_loops
+-   inter_hists.m
+-   merged_nodups.txt
+-   merged_sort.txt
+-   opt_dups.txt
+-   unmapped.sam
+ 
+- /scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Primary/aligned
+
+***Open the new terminal, and transfer the inter_30.hic and merged_nodups.txt files into your local computer***
+
+```
+cd Desktop
+cd PBGG\ 8900/
+
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Primary/aligned/inter_30.hic .
+
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Primary/aligned/merged_nodups.txt .
+
+```
+
+[merged_nodups.txt](https://github.com/user-attachments/files/25921267/merged_nodups.txt)
+
+
+***Open the [Juicebox](https://aidenlab.org/juicebox/), and upload your local file***
+
+
+
+
+
