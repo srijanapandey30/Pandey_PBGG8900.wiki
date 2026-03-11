@@ -188,7 +188,7 @@ ls -l
 -   Hifiasm_output.bp.hap2.p_ctg.gfa
 -   Hifiasm_output.bp.hap2.p_ctg.lowQ.bed
 -   Hifiasm_output.bp.hap2.p_ctg.noseq.gfa
--   Hifiasm_output.bp.p_ctg.fasta
+-   `Hifiasm_output.bp.p_ctg.fasta`
 -   Hifiasm_output.bp.p_ctg.gfa
 -   Hifiasm_output.bp.p_ctg.lowQ.bed
 -   Hifiasm_output.bp.p_ctg.noseq.gfa
@@ -424,4 +424,31 @@ ls -l
 
 ```
 
+-   Cherokeerose_Hi-C.script.sh
+-   Hifiasm_output_with_Hi-C.11645.err
+-   Hifiasm_output_with_Hi-C.11645.out
+-   Hifiasm_output_with_Hi-C.ec.bin
+-   Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.gfa
+-   Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.lowQ.bed
+-   Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.noseq.gfa
+-   Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.gfa
+-   Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.lowQ.bed
+-   Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.noseq.gfa
+-   Hifiasm_output_with_Hi-C.hic.lk.bin
+-   `Hifiasm_output_with_Hi-C.hic.p_ctg.fasta`
+-   Hifiasm_output_with_Hi-C.hic.p_ctg.gfa
+-   Hifiasm_output_with_Hi-C.hic.p_ctg.lowQ.bed
+-   Hifiasm_output_with_Hi-C.hic.p_ctg.noseq.gfa
+-   Hifiasm_output_with_Hi-C.hic.p_utg.gfa
+-   Hifiasm_output_with_Hi-C.hic.p_utg.lowQ.bed
+-   Hifiasm_output_with_Hi-C.hic.p_utg.noseq.gfa
+-   Hifiasm_output_with_Hi-C.hic.r_utg.gfa
+-   Hifiasm_output_with_Hi-C.hic.r_utg.lowQ.bed 
+-   Hifiasm_output_with_Hi-C.hic.r_utg.noseq.gfa
+-   Hifiasm_output_with_Hi-C.hic.tlb.bin
+-   Hifiasm_output_with_Hi-C.ovlp.reverse.bin
+-   Hifiasm_output_with_Hi-C.ovlp.source.bin
+-   subset_SRR29286022.fastq -> /scratch/sp36431/Rose_genome_assembly/Raw_Data/Pacbio_Hifi_Data/subset_SRR29286022.fastq
+-   subset_SRR29288224_1.fastq -> /scratch/sp36431/Rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_1.fastq
+-   subset_SRR29288224_2.fastq -> /scratch/sp36431/Rose_genome_assembly/Raw_Data/Hi-C_Data/subset_SRR29288224_2.fastq
 
