@@ -534,6 +534,5 @@ less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
 | Main genome scaffold total | 36                           | 19                            |
 | Main genome scaffold N50  | 49.088 Kbp                   | 63.808 Kbp                    |
 | % main genome in Scaffolds >50 KB     | 49.78%       | 61.73% |
-| Gelzan Agar                | 3.5 g                        | 1.75 g                         |
 
 
