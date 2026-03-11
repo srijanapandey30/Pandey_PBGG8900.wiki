@@ -1,3 +1,6 @@
+
+***Classwork***
+
 ***Login to GACRC teaching cluster***
 
 ```
@@ -23,7 +26,7 @@ ls -l
 cd Analysis
 ```
 
-***Make a directory inside Analysis named: 03_Juicer***
+***Make a directory inside Analysis, named: 03_Juicer***
 
 ```
 mkdir 03_Juicer
