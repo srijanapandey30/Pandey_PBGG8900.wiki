@@ -529,4 +529,11 @@ less Hifiasm_output_with_Hi-C.hic.p_ctg.stats.txt
 
 ***Comparison the results of only PacBio Data vs including Hi-C data along with PacBio Data***
 
+| Parameters                 | only PacBio data             | PacBio + Hi-C                 |
+|----------------------------|------------------------------|-------------------------------|
+| Glutamine (filter-sterilized) | 25 mL                        | 12.5 mL                        |
+| IBA (0.1 mg/L)             | 100 µL (stock = 1 mg/mL)     | 50 µL (stock = 1 mg/mL)       |
+| BAP (1.0 mg/L)             | 1 mL (stock = 1 mg/mL)       | 500 µL (stock = 1 mg/mL)      |
+| Gelzan Agar                | 3.5 g                        | 1.75 g                         |
+
 
