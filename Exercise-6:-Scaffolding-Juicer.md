@@ -287,13 +287,13 @@ pwd
  
 - /scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Primary/aligned
 
-***Open the new terminal, and transfer the inter_30.hic and merged_nodups.txt files into your local computer***
+***Open the new terminal, and transfer the inter.hic and merged_nodups.txt files into your local computer***
 
 ```
 cd Desktop
 cd PBGG\ 8900/
 
-scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Primary/aligned/inter_30.hic .
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Primary/aligned/inter.hic .
 
 scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Primary/aligned/merged_nodups.txt .
 
@@ -303,7 +303,7 @@ scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/0
 
 
 
-***Open the [Juicebox](https://aidenlab.org/juicebox/), and upload your local  .hic file***
+***Open the [Juicebox](https://aidenlab.org/juicebox/), and upload your local  .hic hap1 file***
 
 [Juicebox_classwork.pdf](https://github.com/user-attachments/files/25921333/Juicebox_classwork.pdf)
 
@@ -443,4 +443,226 @@ awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output_with_Hi-C.hic.hap1.p_ctg_Dpn
 awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output_with_Hi-C.hic.hap2.p_ctg_DpnII.txt > Hifiasm_output_with_Hi-C.hic.hap2.p_ctg_DpnII.chrom.sizes
 
 ```
+
+***Go to fastq of Secondary directory, copy the two with Hi-C files***
+
+```
+cd ..
+cd fastq
+
+cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Hi-C_Data/subset*.fastq .
+
+ls -l
+
+```
+- Note: these two fastq files were already renamed to subset_SRR29288224_R1.fastq and subset_SRR29288224_R2.fastq
+
+
+***Create a nano script in the Secondary directory***
+
+```
+cd ..
+nano juicer_hap1.sh
+
+```
+***Inside the nano script, write the following codes***
+
+```
+#!/bin/bash
+#SBATCH --job-name=juicer_hap1
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sp36431@uga.edu
+#SBATCH --cpus-per-task=16
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=juicer_hap1_%j.out
+#SBATCH --error=juicer_hap1_%j.err
+
+#Load juicer module and run the command
+
+ml Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9
+
+
+
+juicer.sh \
+        -g hap1 \
+        -D /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/ \
+        -z ./referenceshap1/Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.fasta \
+        -p ./restriction_siteshap1/Hifiasm_output_with_Hi-C.hic.hap1.p_ctg_DpnII.chrom.sizes \
+        -y ./restriction_siteshap1/Hifiasm_output_with_Hi-C.hic.hap1.p_ctg_DpnII.txt
+
+
+```
+
+***Submit the batch job***
+
+```
+sbatch juicer_hap1.sh
+```
+
+***Look into secondary directory***
+
+```
+ls -l
+
+```
+-   juicer_hap1_11675.err
+-   juicer_hap1_11675.out
+-   fastq
+-   juicer_hap1.sh
+-   references
+-   restriction_sites
+-   splits
+
+***Change into aligned directory***
+
+```
+cd aligned
+ls -l
+pwd
+```
+-   abnormal.sam
+-   collisions.txt
+-   collisions_nodups.txt
+-   dups.txt
+-   header
+-   inter.hic
+-   inter.txt
+-   inter_30.hic
+-   inter_30.txt
+-   inter_30_contact_domains
+-   inter_30_hists.m
+-   inter_30_loops
+-   inter_hists.m
+-   merged_nodups.txt
+-   merged_sort.txt
+-   opt_dups.txt
+-   unmapped.sam
+ 
+- /scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/aligned
+
+***Open the new terminal, and transfer the inter.hic and merged_nodups.txt files into your local computer***
+
+```
+cd Desktop
+cd PBGG\ 8900/
+
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/aligned/inter.hic .
+
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/aligned/merged_nodups.txt .
+
+```
+[merged_nodups.txt(hap1).txt](https://github.com/user-attachments/files/25923373/merged_nodups.txt.hap1.txt)
+
+
+***Open the [Juicebox](https://aidenlab.org/juicebox/), and upload your local  .hic file***
+
+[Juicebox_hap1.pdf](https://github.com/user-attachments/files/25923371/Juicebox_hap1.pdf)
+
+
+***Go to main terminal, create a folder named hap2 in the secondary directory, copy all the files of fastq, references, restriction_sites directories from secondary into hap2, create a nano script named: juicer_hap2.sh***
+
+```
+cd ..
+mkdir hap2
+pwd
+cp -r /scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/fastq .
+cp -r /scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/references .
+cp -r /scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/restriction_sites .
+nano juicer_hap2.sh
+```
+
+***Inside the nano script, write the following code***
+
+```
+#!/bin/bash
+#SBATCH --job-name=juicer_hap2
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sp36431@uga.edu
+#SBATCH --cpus-per-task=16
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=juicer_hap2_%j.out
+#SBATCH --error=juicer_hap2_%j.err
+
+#Load juicer module and run the command
+
+ml Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9
+
+juicer.sh \
+        -g hap2 \
+        -D /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/ \
+        -z ./references/Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.fasta \
+        -p ./restriction_sites/Hifiasm_output_with_Hi-C.hic.hap2.p_ctg_DpnII.chrom.sizes \
+        -y ./restriction_sites/Hifiasm_output_with_Hi-C.hic.hap2.p_ctg_DpnII.txt
+
+```
+
+***Submit the batch job***
+
+```
+sbatch juicer_hap2.sh
+
+ls -l
+```
+
+-   aligned
+-   fastq
+-   juicer_hap2.sh
+-   juicer_hap2_11676.err
+-   juicer_hap2_11676.out
+-   references
+-   restriction_sites
+-   splits
+
+***Change into aligned directory***
+
+```
+cd aligned
+ls -l
+pwd
+```
+-   abnormal.sam
+-   collisions.txt
+-   collisions_nodups.txt
+-   dups.txt
+-   header
+-   inter.hic
+-   inter.txt
+-   inter_30.hic
+-   inter_30.txt
+-   inter_30_contact_domains
+-   inter_30_hists.m
+-   inter_30_loops
+-   inter_hists.m
+-   merged_nodups.txt
+-   merged_sort.txt
+-   opt_dups.txt
+-   unmapped.sam
+ 
+- /scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/hap2/aligned
+
+***Open the new terminal, and transfer the inter.hic and merged_nodups.txt files into your local computer***
+
+```
+cd Desktop
+cd PBGG\ 8900/
+
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/hap2/aligned/inter.hic .
+
+scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Secondary/hap2/aligned/merged_nodups.txt .
+
+```
+
+[merged_nodups.txt(hap2).txt](https://github.com/user-attachments/files/25923636/merged_nodups.txt.hap2.txt)
+
+
+***Open the [Juicebox](https://aidenlab.org/juicebox/), and upload your local  .hic hap 2 file***
+
+[Juicebox_hap2.pdf](https://github.com/user-attachments/files/25923638/Juicebox_hap2.pdf)
+
 
