@@ -215,7 +215,7 @@ ls -l
 ***Open .out file***
 
 ```
-less  Juicer_output_11659.out
+less Juicer_output_11659.out
 ```
 
 -   It said couldnot find fastq file
