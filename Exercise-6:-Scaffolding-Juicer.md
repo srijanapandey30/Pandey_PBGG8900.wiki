@@ -380,4 +380,67 @@ awk '/^S/{print ">"$2;print $3}' Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.gfa > H
 
 awk '/^S/{print ">"$2;print $3}' Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.gfa > Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.fasta
 
+
+pwd
 ```
+
+-   /scratch/sp36431/Rose_genome_assembly/Analysis/02_Hifiasm
+
+***Go to results directory, and create a new folder named: 03_Hifiasm_Results, change into 03_Hifiasm_Results directory, and copy the hap1 and hap2 fasta files***
+
+```
+mkdir 03_Hifiasm_Results
+cd 03_Hifiasm_Results
+cp /scratch/sp36431/Rose_genome_assembly/Analysis/02_Hifiasm/Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.fasta .
+
+cp /scratch/sp36431/Rose_genome_assembly/Analysis/02_Hifiasm/Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.fasta .
+
+```
+
+***Go to the references directory of Secondary and copy both hap1 and hap2 files from 03_Hifiasm_Results directory***
+
+
+```
+cd ..
+cd ..
+ls -l
+cd Analysis
+ls -l
+cd 03_Juicer
+ls -l
+cd Secondary 
+ls -l
+cd references
+
+cp /scratch/sp36431/Rose_genome_assembly/Results/03_Hifiasm_Results/Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.fasta .
+
+cp /scratch/sp36431/Rose_genome_assembly/Results/03_Hifiasm_Results/Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.fasta .
+
+```
+
+***In the reference directory of Secondary, load the module BWA and index***
+
+```
+ml BWA/0.7.18-GCCcore-13.3.0
+bwa index Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.fasta
+bwa index Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.fasta
+```
+
+***Change into restriction_sites of Secondary directory, load Python module, and run the remaining command***
+```
+cd ..
+cd restriction_sites
+ml Python/3.12.3-GCCcore-13.3.0
+python /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/misc/generate_site_positions.py DpnII Hifiasm_output_with_Hi-C.hic.hap1.p_ctg ../references/Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.fasta
+
+
+python /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/misc/generate_site_positions.py DpnII Hifiasm_output_with_Hi-C.hic.hap2.p_ctg ../references/Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.fasta
+
+
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output_with_Hi-C.hic.hap1.p_ctg_DpnII.txt > Hifiasm_output_with_Hi-C.hic.hap1.p_ctg_DpnII.chrom.sizes
+
+
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output_with_Hi-C.hic.hap2.p_ctg_DpnII.txt > Hifiasm_output_with_Hi-C.hic.hap2.p_ctg_DpnII.chrom.sizes
+
+```
+
