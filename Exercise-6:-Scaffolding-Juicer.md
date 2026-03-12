@@ -125,7 +125,7 @@ cd restriction_sites/
 ls -l
 ```
 
-**Run the following command individually***
+**See the python module, load it and run the following commands***
 
 ```
 which python (Note: this shows if Python is already loaded or not)
