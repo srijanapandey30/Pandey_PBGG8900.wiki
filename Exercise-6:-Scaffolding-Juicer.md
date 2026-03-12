@@ -455,7 +455,7 @@ cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Hi-C_Data/subset*.fastq .
 ls -l
 
 ```
-- Note: these two fastq files were already renamed to subset_SRR29288224_R1.fastq and subset_SRR29288224_R2.fastq
+- `Note: these two fastq files were already renamed to subset_SRR29288224_R1.fastq and subset_SRR29288224_R2.fastq.`
 
 
 ***Create a nano script in the Secondary directory***
@@ -508,6 +508,7 @@ sbatch juicer_hap1.sh
 ls -l
 
 ```
+-   aligned
 -   juicer_hap1_11675.err
 -   juicer_hap1_11675.out
 -   fastq
