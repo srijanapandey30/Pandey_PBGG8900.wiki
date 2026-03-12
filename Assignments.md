@@ -10,6 +10,8 @@
 
 5. ### [Exercise 5: Genome Assembly Lab 2 Hi‐C](https://github.com/srijanapandey30/Pandey_PBGG8900/wiki/Exercise-5‐Genome-Assembly-Lab-2-Hi‐C)
 
+6. ### [Exercise 6: Sacffolding Contigs with Hi‐C](https://github.com/srijanapandey30/Pandey_PBGG8900/wiki/Exercise-6‐Scaffolding-Juicer)
+
 
 
 
