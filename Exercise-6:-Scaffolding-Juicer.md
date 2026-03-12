@@ -303,7 +303,7 @@ scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/0
 
 
 
-***Open the [Juicebox](https://aidenlab.org/juicebox/), and upload your local file***
+***Open the [Juicebox](https://aidenlab.org/juicebox/), and upload your local  .hic file***
 
 [Juicebox_classwork.pdf](https://github.com/user-attachments/files/25921333/Juicebox_classwork.pdf)
 
