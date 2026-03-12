@@ -308,4 +308,68 @@ scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/0
 [Juicebox_classwork.pdf](https://github.com/user-attachments/files/25921333/Juicebox_classwork.pdf)
 
 
+***Homework***
 
+***Login to GACRC teaching cluster***
+
+```
+ssh sp36431@teach.gacrc.uga.edu
+```
+
+***Go to scratch directory***
+
+```
+cd /scratch/sp36431
+```
+
+***Change into directory named: Rose_genome_assembly***
+
+```
+cd Rose_genome_assembly
+ls -l
+```
+
+***Change into Analysis directory***
+
+```
+cd Analysis
+```
+
+***Change into 03_Juicer directory***
+
+```
+cd 03_Juicer
+```
+***Make a directory inside 03_Juicer named: Secondary***
+
+```
+mkdir Secondary
+``` 
+
+***Change into Secondary directory***
+```
+cd Secondary
+```
+***Make three folders inside the Secondary directory named: fastq, references, restriction_sites***
+
+```
+mkdir fastq
+mkdir restriction_sites
+mkdir references
+ls -l
+```
+-    fastq
+-    references
+-    restriction_sites
+
+***Go to results folder on the Rose_genome_assembly directory***
+
+```
+cd ..
+cd ..
+cd ..
+cd Results/
+ls -l
+```
+-    01_Hifiasm_Results
+-    02_Hifiasm_Results
