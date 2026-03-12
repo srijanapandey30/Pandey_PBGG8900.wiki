@@ -309,7 +309,7 @@ scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/0
 
 
 
-#Homework
+# Homework
 
 ***Login to GACRC teaching cluster***
 
