@@ -1,5 +1,5 @@
 
-**Classwork**
+# Classwork
 
 ***Login to GACRC teaching cluster***
 
@@ -308,7 +308,8 @@ scp sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/0
 [Juicebox_classwork.pdf](https://github.com/user-attachments/files/25921333/Juicebox_classwork.pdf)
 
 
-***Homework***
+
+#Homework
 
 ***Login to GACRC teaching cluster***
 
