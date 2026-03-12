@@ -1,5 +1,5 @@
 
-***Classwork***
+**Classwork**
 
 ***Login to GACRC teaching cluster***
 
@@ -362,14 +362,22 @@ ls -l
 -    references
 -    restriction_sites
 
-***Go to results folder on the Rose_genome_assembly directory***
+***Go to 02_Hifiasm folder on the Analysis section of Rose_genome_assembly directory***
 
 ```
 cd ..
 cd ..
-cd ..
-cd Results/
+ls -l
+cd 02_Hifiasm/
 ls -l
 ```
--    01_Hifiasm_Results
--    02_Hifiasm_Results
+-    We can see .gfa file, that needs to be converted into .fasta file
+
+***Convert .gfa file into .fasta file***
+
+```
+awk '/^S/{print ">"$2;print $3}' Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.gfa > Hifiasm_output_with_Hi-C.hic.hap1.p_ctg.fasta
+
+awk '/^S/{print ">"$2;print $3}' Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.gfa > Hifiasm_output_with_Hi-C.hic.hap2.p_ctg.fasta
+
+```
