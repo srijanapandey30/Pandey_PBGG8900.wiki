@@ -76,7 +76,7 @@ nano 3D_DNAupdated.sh
 ```
 #!/bin/bash
 
-#SBATCH --job-name=juicer_3D_DNA
+#SBATCH --job-name=juicer_3D_DNA_updated
 #SBATCH --partition=batch
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=sp36431@uga.edu
@@ -84,8 +84,8 @@ nano 3D_DNAupdated.sh
 #SBATCH --ntasks=1
 #SBATCH --mem=64gb
 #SBATCH --time=08:00:00
-#SBATCH --output=juicer_3D_DNA_%j.out
-#SBATCH --error=juicer_3D_DNA_%j.err
+#SBATCH --output=juicer_3D_DNA_updated_%j.out
+#SBATCH --error=juicer_3D_DNA_updated_%j.err
 
 
 #Run 3D-DNA
