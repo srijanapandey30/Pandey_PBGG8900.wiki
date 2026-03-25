@@ -227,6 +227,7 @@ cd Desktop/PBGG\ 8900/
 ssh sp36431@teach.gacrc.uga.edu:/scratch/sp36431/Rose_genome_assembly/Analysis/Syri/ChBrave_chr9-vs-K2_chr9.png .
 
 ```
-<img width="2834" height="2156" alt="ChBrave_chr9-vs-K2_chr9" src="https://github.com/user-attachments/assets/3f4e7693-d1fc-482f-a146-82164df19a09" />
+<img width="957" height="786" alt="Screenshot 2026-03-25 at 5 07 15 PM" src="https://github.com/user-attachments/assets/203e6187-3302-4932-9a08-25a29227a8d4" />
+
 
 
