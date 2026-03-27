@@ -41,6 +41,7 @@ ln -s /scratch/sp36431/Rose_genome_assembly/Analysis/03_Juicer/Primary/reference
 
 ```
 #!/bin/bash
+
 #SBATCH --job-name=juicer_3D_DNA
 #SBATCH --partition=batch
 #SBATCH --mail-type=END,FAIL
@@ -187,7 +188,6 @@ nano genome.sh
 ```
 ```
 #!/bin/bash
-
 
 #SBATCH --job-name=Syri
 #SBATCH --partition=batch
