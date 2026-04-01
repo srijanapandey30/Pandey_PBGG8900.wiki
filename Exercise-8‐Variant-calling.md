@@ -45,6 +45,37 @@ cd Variant_calling
 
 module load SRA-Toolkit/3.2.0-gompi-2024a
 
-#
+#Download the accession from NCBI using the prefetch command
 
 ```
+prefetch SRR7774168
+
+```
+
+#Split the output into two files
+
+```
+fasterq-dump --split-files SRR7774168.sra
+
+```
+
+#Load FastQC module
+
+```
+module load FastQC/0.12.1-Java-11
+
+```
+
+#Make directory named resultsvc
+
+```
+mkdir -p resultsvc
+```
+#Run FastQC
+
+```
+fastqc –o resultsvc SRR7774156_1.fastq
+fastqc –o resultsvc SRR7774156_2.fastq
+
+```
+
