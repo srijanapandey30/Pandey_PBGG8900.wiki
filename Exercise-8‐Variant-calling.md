@@ -43,20 +43,21 @@ cd Variant_calling
 
 #Load module SRA-Toolkit
 
+```
 module load SRA-Toolkit/3.2.0-gompi-2024a
+```
 
 #Download the accession from NCBI using the prefetch command
 
 ```
 prefetch SRR7774168
-
 ```
+
 
 #Split the output into two files
 
 ```
 fasterq-dump --split-files SRR7774168.sra
-
 ```
 
 #Load FastQC module
