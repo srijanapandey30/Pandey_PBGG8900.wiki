@@ -64,11 +64,49 @@ mkdir -p resultsvc
 
 #Run FastQC
 
-fastqc –o resultsvc SRR7774156_1.fastq
-fastqc –o resultsvc SRR7774156_2.fastq
+fastqc –o resultsvc SRR7774168_1.fastq
+fastqc –o resultsvc SRR7774168_2.fastq
 ```
 
+[SRR7774168_1_fastqc.html](https://github.com/user-attachments/files/26422046/SRR7774168_1_fastqc.html)
 
+[SRR7774168_2_fastqc.html](https://github.com/user-attachments/files/26422049/SRR7774168_2_fastqc.html)
+
+
+***Look over the per-base sequence content and per-base sequence quality, and the graph looks like a straight line, except for the first 5 read positions. However, I want to trim first 10 and last 10 read positions using CUTADAPT create a nano script for this***
+
+
+```
+nano cutadaptclass.sh
+```
+```
+#!/bin/bash
+
+#SBATCH --job-name=cutadaptclass
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sp36431@uga.edu
+#SBATCH --cpus-per-task=16
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=cutadaptclass_%j.out
+#SBATCH --error=cutadaptclass_%j.err
+
+#Load the module cutadapt
+
+ml cutadapt/4.9-GCCcore-13.3.0
+
+
+#Run the following command
+
+cutadapt -a AGATCGGAAGAGCACACGTCTGAACTCCAGTCA -A AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT -q 10,10 -m 30 -o trimmed_R1.fastq -p trimmed_R2.fastq SRR7774168_1.fastq SRR7774168_2.fastq
+
+```
+- 
+<img width="670" height="226" alt="Screenshot 2026-04-01 at 6 03 42 PM" src="https://github.com/user-attachments/assets/21118483-cfa5-4502-891e-e66f3a5dd486" />
+
+***Create a nano script***
 
 
 
