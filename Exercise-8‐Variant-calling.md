@@ -24,12 +24,16 @@ mkdir Variant_calling
 cd Variant_calling
 ```
 
-***Make a nano script***
+***Make new directory under Variant_calling directory: 5_GATK_HW***
 
+```
+mkdir 5_GATK_HW
+```
+***Make a nano script: fastqc.sh***
 ```
 #!/bin/bash
 
-#SBATCH --job-name=
+#SBATCH --job-name=fastqc
 #SBATCH --partition=batch
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=sp36431@uga.edu
@@ -37,8 +41,8 @@ cd Variant_calling
 #SBATCH --ntasks=1
 #SBATCH --mem=64gb
 #SBATCH --time=08:00:00
-#SBATCH --output=_%j.out
-#SBATCH --error=_%j.err
+#SBATCH --output=fastqc_%j.out
+#SBATCH --error=fastqc_%j.err
 
 
 #Load module SRA-Toolkit
@@ -68,9 +72,10 @@ fastqc –o resultsvc SRR7774168_1.fastq
 fastqc –o resultsvc SRR7774168_2.fastq
 ```
 
-[SRR7774168_1_fastqc.html](https://github.com/user-attachments/files/26422046/SRR7774168_1_fastqc.html)
+[trimmed_R2_fastqc.html](https://github.com/user-attachments/files/26691904/trimmed_R2_fastqc.html)
 
-[SRR7774168_2_fastqc.html](https://github.com/user-attachments/files/26422049/SRR7774168_2_fastqc.html)
+
+[trimmed_R1_fastqc.html](https://github.com/user-attachments/files/26691912/trimmed_R1_fastqc.html)
 
 
 ***Look over the per-base sequence content and per-base sequence quality, and the graph looks like a straight line, except for the first 5 read positions. However, I want to trim first 10 and last 10 read positions using CUTADAPT create a nano script for this***
