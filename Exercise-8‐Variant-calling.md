@@ -89,7 +89,7 @@ fastqc –o results2 SRR7774168_2.fastq
 nano cutadapt.sh
 ```
 
-***Run batch job***
+***Run and submit batch job: cutadapt.sh***
 
 ```
 #!/bin/bash
@@ -123,11 +123,15 @@ module load FastQC/0.12.1-Java-11
 fastqc -o results_trimmed trimmed_R1.fastq trimmed_R2.fastq
 
 ```
+
+```
+sbatch cutadapt.sh
+```
 [trimmed_R2_fastqc.html](https://github.com/user-attachments/files/26691904/trimmed_R2_fastqc.html)
 
 [trimmed_R1_fastqc.html](https://github.com/user-attachments/files/26691912/trimmed_R1_fastqc.html)
 
-<img width="670" height="313" alt="Screenshot 2026-04-13 at 8 54 06 PM" src="https://github.com/user-attachments/assets/193eef8a-d5e8-4fab-a24d-e77958fbecbd" />
+<img width="660" height="355" alt="Screenshot 2026-04-13 at 10 30 57 PM" src="https://github.com/user-attachments/assets/e0fc36e5-e597-4e8b-869c-7933d385dbbe" />
 
 
 ***Copy the reference genome***
@@ -142,8 +146,6 @@ cp /work/pbgg8900/instructor_data/Chocolate_Genome/Tcacao_523_v2.Chrom.0.fa .
 ```
 nano mapping.sh
 ```
-
-
 
 ```
 #!/bin/bash
@@ -188,6 +190,9 @@ samtools flagstat SRR7774168.sorted.bam > SRR7774168.sorted.stats
 ```
 <img width="662" height="242" alt="Screenshot 2026-04-13 at 9 14 33 PM" src="https://github.com/user-attachments/assets/c04ceaf9-213c-4e68-bc10-5f3138f6b0a3" />
 
+```
+sbatch mapping.sh
+```
 
 ***Adding read groups***
 
@@ -230,6 +235,9 @@ RGPL=illumina \
 RGPU=@SRR7774168.1
 
 ```
+```
+sbatch picardhw.sh
+```
 
 <img width="743" height="300" alt="Screenshot 2026-04-13 at 9 33 25 PM" src="https://github.com/user-attachments/assets/a38690b8-6c21-4d94-b4e6-64137592aeb6" />
 
@@ -261,6 +269,10 @@ module load picard/3.3.0-Java-17
 
 samtools index Final_SRR7774168_sorted_read_groups.bam
 
+```
+```
+sbatch picardindex.sh
+```
 
 <img width="791" height="339" alt="Screenshot 2026-04-13 at 10 15 01 PM" src="https://github.com/user-attachments/assets/3eddb839-3ffe-4d41-b3fc-231d01b382e0" />
 
@@ -285,7 +297,6 @@ nano rmsorts_duplicates.sh
 #SBATCH --output=rm_sorts_duplicates_%j.out
 #SBATCH --error=rm_sorts_duplicates_%j.err
 
-
 #Run command
 
 module load GATK/4.6.0.0-GCCcore-13.2.0-Java-17
@@ -298,6 +309,10 @@ gatk MarkDuplicatesSpark \
 # Index your bam file
 samtools index Final_SRR7774168_sorted_dup_reads.bam
 
+```
+
+```
+sbatch rmsorts_duplicates.sh
 ```
 
 <img width="770" height="439" alt="Screenshot 2026-04-13 at 10 15 55 PM" src="https://github.com/user-attachments/assets/e3f4d9ad-9d1d-47e9-b8b7-c2f2f6d8a1bd" /> 
@@ -333,6 +348,10 @@ java -jar $EBROOTPICARD/picard.jar CollectAlignmentSummaryMetrics \
   OUTPUT=Final_SRR7774168_Alignment_metrics.txt
 
 ```
+```
+sbatch alignmat.sh
+```
+
 Final_SRR7774168_Alignment_metrics.txt
 
 <img width="1699" height="1178" alt="Screenshot 2026-04-13 at 9 42 26 PM" src="https://github.com/user-attachments/assets/fc0d381e-62e4-4474-be94-d40cc8ff8a00" />
@@ -341,7 +360,7 @@ Final_SRR7774168_Alignment_metrics.txt
 <img width="780" height="449" alt="Screenshot 2026-04-13 at 10 18 51 PM" src="https://github.com/user-attachments/assets/9fd305fd-ab7a-4544-aebf-ae5fa927916f" />
 
 
-Step 13: ***Run batch job: calling variant***
+Step 13: ***Run batch job: calling variant: calling_variant.sh***
 
 ```
 #!/bin/bash
@@ -376,6 +395,10 @@ gatk HaplotypeCaller \
  -R Tcacao_523_v2.Chrom.0.fa \
  -I Final_SRR7774168_sorted_dup_reads.bam \
  -O Final_SRR7774168_Variant_raw.vcf
+
+```
+```
+sbatch calling_variant.sh
 
 ```
 
@@ -422,14 +445,16 @@ gatk SelectVariants \
 
 ```
 
-<img width="812" height="662" alt="Screenshot 2026-04-13 at 10 21 24 PM" src="https://github.com/user-attachments/assets/c29aff05-6b2b-48ff-b3a8-3be6427b2145" />
+```
+sbatch extSNP_Indels.sh
+```
 
+<img width="812" height="662" alt="Screenshot 2026-04-13 at 10 21 24 PM" src="https://github.com/user-attachments/assets/c29aff05-6b2b-48ff-b3a8-3be6427b2145" />
 
 
 Step 15: ***Run batch job: Filter SNPs and Indels: filterSNP_Indels.sh***
 
 ```
-
 #!/bin/bash
 
 #SBATCH --job-name=filter_SNP_indels
@@ -469,6 +494,9 @@ gatk VariantFiltration \
   --filter-name "SOR_filter" --filter "SOR > 10.0" \
   -O Final_SRR7774168_INDEL_filtered.vcf
 
+```
+```
+sbatch filterSNP_Indels.sh
 ```
 
 <img width="847" height="740" alt="Screenshot 2026-04-13 at 10 22 13 PM" src="https://github.com/user-attachments/assets/afda63f2-121e-43c4-802b-f2c29f0cf37d" />
@@ -511,6 +539,12 @@ gatk SelectVariants \
 
 ```
 
+```
+sbatch rmfiltered_variants.sh
+
+```
+
+
 <img width="888" height="843" alt="Screenshot 2026-04-13 at 10 23 16 PM" src="https://github.com/user-attachments/assets/ce92eb4e-c2b0-4a4a-b756-4e3e9ed8206f" />
 
 
@@ -547,6 +581,10 @@ gatk BaseRecalibrator \
  -O Final_SRR7774168_Recalibration_data.table
 
 ```
+```
+sbatch baserecalibration.sh
+```
+
 
 <img width="883" height="897" alt="Screenshot 2026-04-13 at 10 23 48 PM" src="https://github.com/user-attachments/assets/b282c7a4-48f9-43d5-8ad6-d42cf034aa34" />
 
@@ -588,6 +626,9 @@ gatk ApplyBQSR \
  -O Final_SRR7774168_BR_reads.bam
 
 ```
+```
+sbatch recalibrateBAM.sh
+```
 
 <img width="916" height="983" alt="Screenshot 2026-04-13 at 10 25 10 PM" src="https://github.com/user-attachments/assets/0e875074-92d9-4718-b990-fc6cca16f4bc" />
 
@@ -621,6 +662,9 @@ gatk HaplotypeCaller \
   -ERC GVCF \
   --native-pair-hmm-threads 8
 
+```
+```
+sbatch variant_Calling_final.sh
 ```
 
 <img width="928" height="1009" alt="Screenshot 2026-04-13 at 10 25 43 PM" src="https://github.com/user-attachments/assets/f6c26071-1e1a-4dde-9a91-77e75b05c780" />
