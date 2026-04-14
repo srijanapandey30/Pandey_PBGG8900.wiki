@@ -71,9 +71,12 @@ module load FastQC/0.12.1-Java-11
 fastqc –o results1 SRR7774168_1.fastq
 fastqc –o results2 SRR7774168_2.fastq
 
-[SRR7774168_1_fastqc.html](https://github.com/user-attachments/files/26692756/SRR7774168_1_fastqc.html)
+```
 
-[SRR7774168_2_fastqc.html](https://github.com/user-attachments/files/26692757/SRR7774168_2_fastqc.html)
+
+-    [SRR7774168_1_fastqc.html](https://github.com/user-attachments/files/26692756/SRR7774168_1_fastqc.html)
+
+-    [SRR7774168_2_fastqc.html](https://github.com/user-attachments/files/26692757/SRR7774168_2_fastqc.html)
 
 <img width="644" height="188" alt="Screenshot 2026-04-13 at 8 48 22 PM" src="https://github.com/user-attachments/assets/72c3ef37-077b-4a75-bfe8-82e71f09cf04" />
 
