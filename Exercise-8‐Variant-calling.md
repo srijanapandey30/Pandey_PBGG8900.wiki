@@ -1,4 +1,4 @@
-# Classwork
+# Homework with own accession- SRR7774168
 
 ***Login to GACRC teaching cluster***
 
