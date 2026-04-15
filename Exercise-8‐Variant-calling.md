@@ -667,5 +667,8 @@ gatk HaplotypeCaller \
 sbatch variant_Calling_final.sh
 ```
 
-<img width="928" height="1009" alt="Screenshot 2026-04-13 at 10 25 43 PM" src="https://github.com/user-attachments/assets/f6c26071-1e1a-4dde-9a91-77e75b05c780" />
+<img width="856" height="899" alt="Screenshot 2026-04-15 at 1 47 50 PM" src="https://github.com/user-attachments/assets/e12a3976-ae15-42d8-a125-754d0aa9582c" />
+
+<img width="707" height="203" alt="Screenshot 2026-04-15 at 1 48 10 PM" src="https://github.com/user-attachments/assets/dcda61a6-8e45-4760-a47d-b8f3f76acaf4" />
+
 
